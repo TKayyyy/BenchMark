@@ -2,6 +2,10 @@
 
 Bộ điều phối dùng để đưa các package AdvPack qua các model phát hiện malware và so sánh kết quả giữa bản gốc với bản adversarial.
 
+## Tiến độ nghiên cứu AdverPack V2
+
+Xem [báo cáo tiến độ nghiên cứu](RESEARCH_PROGRESS.md) về Dataset Quality Audit, Data Quality Remediation và trạng thái benchmark hiện tại.
+
 ## 1. Thư mục dữ liệu hiện tại
 
 Project:
