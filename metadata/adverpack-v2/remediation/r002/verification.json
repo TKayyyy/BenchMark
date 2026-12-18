@@ -1,0 +1,101 @@
+{
+  "acceptance": {
+    "DQ-01": {
+      "remaining_limitation": "Digest tại thời điểm V1 chạy detector, hồ sơ thay 12 gói, manifest cặp gốc và bốn log sweep chưa xác minh.",
+      "resolution_scope": "V2_LINEAGE_AND_STATIC_VALIDITY",
+      "status": "RESOLVED_WITH_SCOPE"
+    },
+    "DQ-02": {
+      "remaining_limitation": "Thiếu input artifact digest và extraction run, phiên bản extractor, môi trường lịch sử, cấu hình numeric precision và ánh xạ 141 cột CSV thành 140 đầu vào CrossLang.",
+      "resolution_scope": null,
+      "status": "BLOCKED"
+    }
+  },
+  "checks": {
+    "core_v1_v2_digest_joins": "PASS",
+    "dataset_tree_and_file_content_preservation": "PASS",
+    "dq02_inherited_tables": "PASS",
+    "entire_r001_release_preservation": "PASS",
+    "locked_source_sha256_integrity": "PASS",
+    "record_key_uniqueness_and_reconciled_counts": "PASS",
+    "source_locked_rebuild": "PASS",
+    "status_scope_and_reason_consistency": "PASS",
+    "v1_paper_audit_pins": "PASS",
+    "v1_run_key_scope_and_empty_runtime_digests": "PASS"
+  },
+  "counts": {
+    "core_snapshot_diff_membership": {
+      "SHARED": 488,
+      "V1_ONLY": 12,
+      "V2_ONLY": 12
+    },
+    "core_snapshot_diff_rows": 512,
+    "feature_comparison_rows": 1081,
+    "feature_lineage_rows": 157500,
+    "feature_lineage_statuses": {
+      "EXPECTED_ONLY": 157332,
+      "QUARANTINED": 168
+    },
+    "historical_provenance_rows": 7015,
+    "oof_eligibility": {
+      "HISTORICAL_ONLY": 471996,
+      "QUARANTINED": 504
+    },
+    "oof_rows": 472500,
+    "orphan_provenance_upgrades": 168,
+    "pair_decision_records": 49168,
+    "pair_record_types": {
+      "MATCHED_PAIR": 48832,
+      "MISSING_VARIANT": 168,
+      "ORPHAN_VARIANT": 168
+    },
+    "physical_variant_artifacts": 49000,
+    "runtime_digest_attestations": 0,
+    "source_files_locked": 99,
+    "v1_manifest_files_verified": 15,
+    "v1_v2_variant_digest_matches": 7000
+  },
+  "deliverable_sha256": {
+    "CHANGELOG.md": "3dbb79cda22edbcc3677d7d83ca9083f80f24ec4fbf720f1751073c09c11ad1c",
+    "README.md": "31f4db8e429220116aeba42d45acb193723771b8a58fd5c5aefbbfa7e3cda01c",
+    "core_snapshot_diff.csv": "0dd269156a8e8ffcbcc26b04f2589ebbe96205bd3c735c9dc16a62751e9ef372",
+    "feature_comparisons.csv": "4841713ce2b5763ec14ae13e7cfc1e4860725a585cb7786f9c0e3aa7fb8ad2ab",
+    "feature_lineage.csv": "2ab36d01844e86101087e4e37214f75686db816e737fa94cc5096590b40e2cc5",
+    "historical_provenance.csv": "a178139e60771a030547cdeb65b01fec6148f2ad0be9cb486a8bec027ea60057",
+    "issue_status.csv": "4a2c4fa57aa4a929d28d495438f7aa9207e0ba492a19998b2c36ebb02d190538",
+    "oof_eligibility.csv": "93b4ba9a152ccf48e2adc79626b35cd178e26dfa2649a5d6fab0e84e1f841c12",
+    "pair_eligibility.csv": "fb64fd059b314c6876645f18aeacd23e67616fbd93ebb0ba26539e3327543308",
+    "release.json": "4c3a4fa7bac3d6afdfa9c57594aea74dbb9d4db05170b7a8373276f8463e0a5b",
+    "sources.sha256": "0fc6f11ace471fef2bd3f999179bc1d34dd104a4f2374ce558106e1fc93309bb"
+  },
+  "preservation": {
+    "dataset_checksum_manifest_sha256": "b730506929244673f9c80addb9706baa43a49159594d97a93ee603343a614b1c",
+    "dataset_regular_files": 108607,
+    "dataset_tree_sha256": "2a9033a2fa74d3cd7c6acb2736e456b2989507d310374c894a55169252a9e361",
+    "matches_r001_full_dataset_content_fingerprint": true,
+    "r001_feature_and_oof_tables_inherited_byte_for_byte": [
+      "feature_lineage.csv",
+      "feature_comparisons.csv",
+      "oof_eligibility.csv"
+    ],
+    "r001_files_unchanged_before_after_r002": 9,
+    "tree_unchanged_before_after_r002": true
+  },
+  "release_id": "adverpack-v2-dq01-dq02-r002",
+  "reproduction": {
+    "comparison": "Identical SHA-256",
+    "method": "Fresh build using the builder extracted from README and r002 sources.sha256",
+    "outputs": [
+      "release.json",
+      "sources.sha256",
+      "pair_eligibility.csv",
+      "historical_provenance.csv",
+      "core_snapshot_diff.csv",
+      "feature_lineage.csv",
+      "feature_comparisons.csv",
+      "oof_eligibility.csv",
+      "issue_status.csv"
+    ]
+  },
+  "verification_status": "PASS_WITH_SCOPED_ACCEPTANCE_AND_BLOCKED_DQ02"
+}

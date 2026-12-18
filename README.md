@@ -6,7 +6,32 @@ Bộ điều phối dùng để đưa các package AdvPack qua các model phát 
 
 Xem [báo cáo tiến độ nghiên cứu](RESEARCH_PROGRESS.md) về Dataset Quality Audit, Data Quality Remediation và trạng thái benchmark hiện tại.
 
-## 1. Thư mục dữ liệu hiện tại
+Các hồ sơ nghiên cứu trong repository gồm:
+
+- [Data Quality Resolution](DATA_QUALITY_RESOLUTION.md) — kết quả điều tra DQ-01 đến DQ-08.
+- [Metadata release r001](metadata/adverpack-v2/remediation/r001/README.md) — quyết định lineage và eligibility ban đầu.
+- [Metadata release r002](metadata/adverpack-v2/remediation/r002/README.md) — nghiệm thu DQ-01 có giới hạn, bằng chứng snapshot V1 và trạng thái DQ-02.
+- [Paper audit](paper-audit/2026-12-03/README.md) — hồ sơ rà soát các kết quả đã lưu.
+
+## 1. Thư mục dữ liệu
+
+Dataset V2 hiện hành nằm trong kho dữ liệu nghiên cứu cục bộ:
+
+```text
+datasets/AdvPack_dataset_3500_7000_uit/dataset/
+├── manifest.csv
+├── benign/      # 7.000 gói gốc
+├── malicious/   # 3.500 gói gốc
+├── variants/    # 14 nhóm, 49.000 artifact
+├── features/    # 15 bảng merged và các bảng raw
+└── results/     # Báo cáo và kết quả đã lưu
+```
+
+Các release metadata và báo cáo trong Git lưu khóa nguồn, quyết định chất lượng dữ liệu, SHA-256 và quy trình tái lập. Tái lập từ nguồn đầy đủ yêu cầu có snapshot dataset và log gốc tương ứng trong môi trường nghiên cứu với quyền truy cập được kiểm soát. Các đường dẫn dataset trong báo cáo được hiểu tương đối với bố cục workspace cục bộ đã dùng cho audit.
+
+### Layout V1 của Benchmark Runner
+
+Các lệnh runner ở những mục tiếp theo được xây dựng cho layout V1 dưới đây. Snapshot V2 đang trong giai đoạn remediation trước khi xác lập tập đánh giá chính thức.
 
 Project:
 
@@ -133,6 +158,8 @@ Thiếu adversarial: 0
 ## 4. Các model được runner gọi
 
 ### RAG
+
+Baseline này dùng phân tích tĩnh, truy xuất mẫu tương tự và chấm điểm theo luật. Retrieval bổ sung bằng chứng vào điểm rủi ro. Runner tính cả `SUSPICIOUS` và `MALICIOUS` là phát hiện, tương ứng điểm chuẩn hóa từ **0,30**. Phép phân loại dùng bộ luật tất định. [Chi tiết và đối chiếu CSV](paper-audit/2026-12-03/README.md#3-mô-tả-baseline-rag-và-phạm-vi-kết-luận)
 
 ```text
 Project: /home/tkayyy/Malware/RAG
@@ -274,9 +301,9 @@ score_original,score_adversarial,detected_original,detected_adversarial
 0.82,0.23,true,false
 ```
 
-Diễn giải: model phát hiện package gốc nhưng bị đánh lừa bởi package adversarial.
+Ở dòng này, model phát hiện bản gốc và bỏ sót bản biến thể.
 
-Runner chỉ tạo kết quả thô. Precision, Recall, F1, ASR và Delta F1 cần tính ở bước phân tích sau.
+Runner tạo kết quả thô. Bản [rà soát ngày 03/12/2026](paper-audit/2026-12-03/README.md) có Table 5 tính từ bốn số đếm theo cặp, đối chiếu 168 cặp `STATIC_FAIL` trong 7.000 cặp đã chấm và độ phủ log runtime. Bảng chính dùng 6.832 cặp qua kiểm tra tĩnh. [Workbook Table 5 và độ phủ](paper-audit/2026-12-03/table-5-va-do-phu.xlsx)
 
 ## 8. Thêm model mới
 

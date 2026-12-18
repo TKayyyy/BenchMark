@@ -32,4 +32,4 @@ Release `r002` đã vượt qua kiểm tra khóa bản ghi, số đếm, SHA-256
 3. Chuẩn hóa behavioral evidence, ground truth và các điều kiện eligibility.
 4. Chốt Dataset Taxonomy và giao thức benchmark trước khi thực hiện đánh giá mới.
 
-Nguồn số liệu của báo cáo là hồ sơ audit cục bộ `DATA_QUALITY_RESOLUTION.md` và `metadata/adverpack-v2/remediation/r002/verification.json`. Kết quả hiện tại phản ánh chất lượng dữ liệu và các quyết định remediation đã được kiểm tra. Tập benchmark chính thức vẫn đang trong giai đoạn hoàn thiện điều kiện đánh giá.
+Nguồn số liệu của báo cáo là [Data Quality Resolution](DATA_QUALITY_RESOLUTION.md) và [verification của release r002](metadata/adverpack-v2/remediation/r002/verification.json). Kết quả hiện tại phản ánh chất lượng dữ liệu và các quyết định remediation đã được kiểm tra. Tập benchmark chính thức vẫn đang trong giai đoạn hoàn thiện điều kiện đánh giá.

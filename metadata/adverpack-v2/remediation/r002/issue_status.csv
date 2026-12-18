@@ -1,0 +1,3 @@
+issue_id,status,resolution_scope,acceptance_status,remaining_limitation
+DQ-01,RESOLVED_WITH_SCOPE,V2_LINEAGE_AND_STATIC_VALIDITY,ACCEPTED_WITH_SCOPE,"Digest tại thời điểm V1 chạy detector, hồ sơ thay 12 gói, manifest cặp gốc và bốn log sweep chưa xác minh."
+DQ-02,BLOCKED,,NOT_MET,"Thiếu input artifact digest và extraction run, phiên bản extractor, môi trường lịch sử, cấu hình numeric precision và ánh xạ 141 cột CSV thành 140 đầu vào CrossLang."

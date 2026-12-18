@@ -11,8 +11,7 @@ env/
 # Thư mục kết quả chạy (chứa các file CSV sinh ra)
 results/
 
-# Thư mục datasets (Nếu datasets của bạn rất nặng hoặc chứa file >100MB thì BẮT BUỘC phải ignore để tránh lỗi khi push)
-# Nếu muốn push cả dataset lên thì xóa dòng bên dưới đi
+# Kho dữ liệu nghiên cứu cục bộ, bao gồm các artifact cần kiểm soát truy cập
 datasets/
 
 # OS generated files

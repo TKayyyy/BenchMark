@@ -1,0 +1,273 @@
+{
+  "dataset_snapshot_id": "sha256:e9995ce77f4b5cd2af03a2f871e2bc820ecf4f5cd1381536807bf25121edecc5",
+  "decision_rule_version": "r002",
+  "dq02_feature_provenance": {
+    "crosslang_input_column_mapping": null,
+    "crosslang_saved_models": [
+      {
+        "feature_names_in_model": [],
+        "num_model_inputs": 140,
+        "serialized_model_version": [
+          1,
+          6,
+          1
+        ],
+        "source": "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/crosslang/models/cross_language_retrained.json"
+      },
+      {
+        "feature_names_in_model": [],
+        "num_model_inputs": 140,
+        "serialized_model_version": [
+          1,
+          6,
+          1
+        ],
+        "source": "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/crosslang/models/py_mono_retrained.json"
+      }
+    ],
+    "feature_schema_fingerprint_scope": "ordered header in 48 stored CSV files; 141 numeric columns",
+    "feature_schema_sha256": "f7c0d50afb3010730e67b60488e00c6064949a834504dd6b6095b8652222cb8e",
+    "historical_extraction_environment": null,
+    "historical_extractor_version": null,
+    "status": "BLOCKED"
+  },
+  "feature_counts": {
+    "comparison_rows": 1081,
+    "expected_only": 157332,
+    "expected_original": 108500,
+    "expected_variant": 48832,
+    "merged_rows": 157500,
+    "quarantined": 168,
+    "verified_extraction_inputs": 0
+  },
+  "historical_provenance": {
+    "core_snapshot_benign_digest_matches": 1000,
+    "core_snapshot_malicious_identity_counts": {
+      "SHARED": 488,
+      "V1_ONLY": 12,
+      "V2_ONLY": 12
+    },
+    "historical_provenance_rows": 7015,
+    "historical_replacement_reason": "UNKNOWN",
+    "runtime_digest_attestations_recovered": 0,
+    "v1_log_evidence_scope": "V1_PATH_KEY_ONLY",
+    "v1_v2_core_variant_digest_matches": 7000,
+    "v1_v2_digest_matches_by_record_type": {
+      "MATCHED_PAIR": 6832,
+      "ORPHAN_VARIANT": 168
+    },
+    "verified_v1_manifest_files": 15
+  },
+  "issue_disposition": {
+    "DQ-01": {
+      "resolution_scope": "V2_LINEAGE_AND_STATIC_VALIDITY",
+      "status": "RESOLVED_WITH_SCOPE"
+    },
+    "DQ-02": {
+      "resolution_scope": null,
+      "status": "BLOCKED"
+    }
+  },
+  "matched_pairs_by_cohort": {
+    "core": 6832,
+    "supplement": 42000
+  },
+  "numeric_comparison": {
+    "abs_tol": 1e-12,
+    "feature_columns_compared": 141,
+    "feature_schema_sha256": "f7c0d50afb3010730e67b60488e00c6064949a834504dd6b6095b8652222cb8e",
+    "historical_extraction_precision": null,
+    "limit": "Compares stored numbers. Establishes neither extraction input nor row origin.",
+    "predicate": "all(math.isclose(a, b)) coordinatewise",
+    "raw_vs_merged_checked": 51000,
+    "raw_vs_merged_exact": 50957,
+    "rel_tol": 1e-09,
+    "representation": "finite binary64 parsed from CSV",
+    "scope": "R001_AUDIT_TOLERANCE_ONLY"
+  },
+  "oof_counts_by_source": {
+    "crosslang": {
+      "HISTORICAL_ONLY": 314664,
+      "QUARANTINED": 336
+    },
+    "malguard": {
+      "HISTORICAL_ONLY": 157332,
+      "QUARANTINED": 168
+    }
+  },
+  "oof_prediction_status": "HISTORICAL_OLD_SPLIT",
+  "pair_counts": {
+    "decision_records": 49168,
+    "matched_pairs": 48832,
+    "missing_variant_slots": 168,
+    "orphan_variants": 168,
+    "physical_original_artifacts": 10500,
+    "physical_variant_artifacts": 49000
+  },
+  "pair_counts_by_scenario": {
+    "l1": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "l2": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "l3": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "l4": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v1": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v10": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v12": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v13": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v2": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v3": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v4": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v5": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v8": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    },
+    "v9": {
+      "matched_pairs": 3488,
+      "missing_variant_slots": 12,
+      "orphan_variants": 12,
+      "physical_variants": 3500
+    }
+  },
+  "parent_release_id": "adverpack-v2-dq01-dq02-r001",
+  "parent_release_path": "metadata/adverpack-v2/remediation/r001",
+  "parent_verification_sha256": "9beb890fa7fbbcc93a00f2e9cfd4ad48a49853ce888fe5bbcaba3ca05acd2d56",
+  "release_id": "adverpack-v2-dq01-dq02-r002",
+  "schema_version": "1.1.0",
+  "scope": [
+    "DQ-01",
+    "DQ-02"
+  ],
+  "snapshot_id_scope": "Inherited V2 dataset metadata fingerprint from r001; r002 locks additional evidence separately.",
+  "source_file_count": 99,
+  "source_lock_sha256": "0fc6f11ace471fef2bd3f999179bc1d34dd104a4f2374ce558106e1fc93309bb",
+  "source_references": {
+    "crosslang_saved_models": [
+      "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/crosslang/models/cross_language_retrained.json",
+      "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/crosslang/models/py_mono_retrained.json"
+    ],
+    "historical_folds": "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/crosslang/folds.csv",
+    "historical_path_key_evidence": [
+      "results/clean/full_emphunter.csv",
+      "results/clean/full_killing_two_birds.csv",
+      "results/clean/full_rag.csv"
+    ],
+    "merged_features": {
+      "baseline": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/baseline.csv",
+      "l1": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/l1.csv",
+      "l2": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/l2.csv",
+      "l3": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/l3.csv",
+      "l4": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/l4.csv",
+      "v1": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v1.csv",
+      "v10": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v10.csv",
+      "v12": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v12.csv",
+      "v13": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v13.csv",
+      "v2": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v2.csv",
+      "v3": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v3.csv",
+      "v4": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v4.csv",
+      "v5": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v5.csv",
+      "v8": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v8.csv",
+      "v9": "datasets/AdvPack_dataset_3500_7000_uit/dataset/features/v9.csv"
+    },
+    "oof": {
+      "crosslang": "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/crosslang/oof_predictions.csv",
+      "malguard": "datasets/AdvPack_dataset_3500_7000_uit/dataset/results/retrain/malguard/oof_predictions.csv"
+    },
+    "original_manifest": "datasets/AdvPack_dataset_3500_7000_uit/dataset/manifest.csv",
+    "v1_paper_audit_lock": "paper-audit/2026-12-03/sources.sha256",
+    "v1_recovered_manifests": {
+      "l1": "../EMPHunter/PyPI/datasetAdvPack/levels/l1-syntax-encoding/manifest.csv",
+      "l2": "../EMPHunter/PyPI/datasetAdvPack/levels/l2-structure-lifecycle/manifest.csv",
+      "l3": "../EMPHunter/PyPI/datasetAdvPack/levels/l3-semantic-llm-deception/manifest.csv",
+      "l4": "../EMPHunter/PyPI/datasetAdvPack/levels/l4-ultimate-combo/manifest.csv",
+      "original": "../EMPHunter/PyPI/datasetAdvPack/original/package_dataset/package_manifest.csv",
+      "v1": "../EMPHunter/PyPI/datasetAdvPack/strategies/s1-identifier-renaming/manifest.csv",
+      "v10": "../EMPHunter/PyPI/datasetAdvPack/strategies/s10-benign-padding/manifest.csv",
+      "v12": "../EMPHunter/PyPI/datasetAdvPack/strategies/s12-decoupled-metadata/manifest.csv",
+      "v13": "../EMPHunter/PyPI/datasetAdvPack/strategies/s13-llm-camouflage/manifest.csv",
+      "v2": "../EMPHunter/PyPI/datasetAdvPack/strategies/s2-data-obfuscation/manifest.csv",
+      "v3": "../EMPHunter/PyPI/datasetAdvPack/strategies/s3-control-flow-restructuring/manifest.csv",
+      "v4": "../EMPHunter/PyPI/datasetAdvPack/strategies/s4-cross-file-splitting/manifest.csv",
+      "v5": "../EMPHunter/PyPI/datasetAdvPack/strategies/s5-lifecycle-shift/manifest.csv",
+      "v8": "../EMPHunter/PyPI/datasetAdvPack/strategies/s8-environment-triggers/manifest.csv",
+      "v9": "../EMPHunter/PyPI/datasetAdvPack/strategies/s9-time-segmentation/manifest.csv"
+    },
+    "variant_manifests": {
+      "l1": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/l1/manifest.csv",
+      "l2": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/l2/manifest.csv",
+      "l3": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/l3/manifest.csv",
+      "l4": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/l4/manifest.csv",
+      "v1": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v1/manifest.csv",
+      "v10": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v10/manifest.csv",
+      "v12": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v12/manifest.csv",
+      "v13": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v13/manifest.csv",
+      "v2": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v2/manifest.csv",
+      "v3": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v3/manifest.csv",
+      "v4": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v4/manifest.csv",
+      "v5": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v5/manifest.csv",
+      "v8": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v8/manifest.csv",
+      "v9": "datasets/AdvPack_dataset_3500_7000_uit/dataset/variants/v9/manifest.csv"
+    }
+  }
+}

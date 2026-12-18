@@ -1,0 +1,197 @@
+{
+  "acceptance": {
+    "DQ-01": {
+      "remaining": [
+        "Historical runtime artifact digest and per-package replacement ledger unavailable",
+        "User acceptance pending for quarantine and candidate cohort"
+      ],
+      "status": "IN_PROGRESS",
+      "verified": [
+        "Unique current artifact pair links",
+        "Distinct orphan and missing dispositions",
+        "No inferred V1-to-V2 replacement mapping"
+      ]
+    },
+    "DQ-02": {
+      "remaining": [
+        "Per-row extraction input digest, run and extractor provenance unavailable",
+        "Candidate features cannot be attested as actual extraction inputs"
+      ],
+      "status": "BLOCKED",
+      "verified": [
+        "Complete feature decision coverage",
+        "Quarantined feature and OOF keys",
+        "Recorded numeric comparison rule"
+      ]
+    }
+  },
+  "checks": {
+    "count_reconciliation": "PASS",
+    "dataset_tree_and_content_preservation": "PASS",
+    "feature_comparison_recalculation": "PASS",
+    "record_key_uniqueness": "PASS",
+    "source_hash_and_row_reference_integrity": "PASS",
+    "source_locked_rebuild": "PASS",
+    "state_reason_and_null_consistency": "PASS"
+  },
+  "counts": {
+    "feature_comparison_rows": 1081,
+    "feature_comparisons_by_type_and_status": {
+      "RAW_VS_MERGED_DIFFERENCE": {
+        "WITHIN_TOLERANCE": 43
+      },
+      "REPLACEMENT_VS_MERGED": {
+        "WITHIN_TOLERANCE": 435
+      },
+      "REPLACEMENT_VS_RAW": {
+        "WITHIN_TOLERANCE": 435
+      },
+      "UNRESOLVED_VS_BASELINE": {
+        "EXACT": 53,
+        "OUTSIDE_TOLERANCE": 111,
+        "WITHIN_TOLERANCE": 4
+      }
+    },
+    "feature_lineage_rows": 157500,
+    "feature_lineage_statuses": {
+      "EXPECTED_ONLY": 157332,
+      "QUARANTINED": 168
+    },
+    "issue_rows": 2,
+    "matched_pairs_by_cohort": {
+      "core": 6832,
+      "supplement": 42000
+    },
+    "oof_directly_affected": 504,
+    "oof_rows": 472500,
+    "oof_rows_by_source_and_eligibility": {
+      "crosslang": {
+        "HISTORICAL_ONLY": 314664,
+        "QUARANTINED": 336
+      },
+      "malguard": {
+        "HISTORICAL_ONLY": 157332,
+        "QUARANTINED": 168
+      }
+    },
+    "pair_decision_records": 49168,
+    "pair_record_types": {
+      "MATCHED_PAIR": 48832,
+      "MISSING_VARIANT": 168,
+      "ORPHAN_VARIANT": 168
+    },
+    "pair_record_types_by_scenario": {
+      "l1": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "l2": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "l3": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "l4": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v1": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v10": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v12": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v13": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v2": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v3": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v4": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v5": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v8": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      },
+      "v9": {
+        "MATCHED_PAIR": 3488,
+        "MISSING_VARIANT": 12,
+        "ORPHAN_VARIANT": 12
+      }
+    },
+    "physical_original_artifacts": 10500,
+    "physical_variant_artifacts": 49000,
+    "source_files_locked": 73
+  },
+  "deliverable_sha256": {
+    "README.md": "0ecba6ba2183df9ac07c2252a6c7df6ba5824d7373db8dbb83b79be9905d5bae",
+    "feature_comparisons.csv": "4841713ce2b5763ec14ae13e7cfc1e4860725a585cb7786f9c0e3aa7fb8ad2ab",
+    "feature_lineage.csv": "2ab36d01844e86101087e4e37214f75686db816e737fa94cc5096590b40e2cc5",
+    "issue_status.csv": "2ba8e61f2de4e857853c177d94652adf22522fe1c83735f62159e7224337578d",
+    "oof_eligibility.csv": "93b4ba9a152ccf48e2adc79626b35cd178e26dfa2649a5d6fab0e84e1f841c12",
+    "pair_eligibility.csv": "e6847053713d987b05ca651fbfcb07fd07e393aeaccb1c415cbb0f70e187c7fa",
+    "release.json": "e56e30eff34da29b40abbac471f0ac63ed5d28de5398a22afb0a00dbf337b6cf",
+    "sources.sha256": "2684fd21e158e1d0aeb703b5486f54e1b5705b38de1a58ecd60e44f4d5aa4c40"
+  },
+  "preservation": {
+    "after_regular_file_manifest_sha256": "b730506929244673f9c80addb9706baa43a49159594d97a93ee603343a614b1c",
+    "after_tree_manifest_sha256": "2a9033a2fa74d3cd7c6acb2736e456b2989507d310374c894a55169252a9e361",
+    "artifact_hashes_checked_against_manifests": 59500,
+    "before_regular_file_manifest_sha256": "b730506929244673f9c80addb9706baa43a49159594d97a93ee603343a614b1c",
+    "before_tree_manifest_sha256": "2a9033a2fa74d3cd7c6acb2736e456b2989507d310374c894a55169252a9e361",
+    "files_with_changed_sha256": 0,
+    "method": "Sorted relative paths and entry types plus SHA-256 of every regular file, before and after generation",
+    "regular_files_after": 108607,
+    "regular_files_before": 108607,
+    "scope": "all of datasets/, including dataset index and non-artifact files",
+    "tree_changes_detected": false
+  },
+  "release_id": "adverpack-v2-dq01-dq02-r001",
+  "reproduction": {
+    "comparison": "Identical output SHA-256",
+    "method": "Fresh build from README builder against r001 sources.sha256",
+    "outputs": [
+      "release.json",
+      "sources.sha256",
+      "pair_eligibility.csv",
+      "feature_lineage.csv",
+      "feature_comparisons.csv",
+      "oof_eligibility.csv",
+      "issue_status.csv"
+    ]
+  },
+  "verification_status": "PASS_WITH_OPEN_ACCEPTANCE_CRITERIA"
+}

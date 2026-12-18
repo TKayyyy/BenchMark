@@ -1,0 +1,3 @@
+issue_id,status,implementation_status,acceptance_status,remaining_limitation
+DQ-01,IN_PROGRESS,PAIR_DECISIONS_MATERIALIZED,PENDING_REVIEW,Thiếu digest artifact tại thời điểm chấm V1 và hồ sơ thay danh sách core. Các cặp khớp V2 mới ở trạng thái CANDIDATE.
+DQ-02,BLOCKED,FEATURE_AND_OOF_DECISIONS_MATERIALIZED,NOT_MET,Thiếu input digest và log theo phiên trích xuất. Candidate digest chỉ mô tả artifact dự kiến.
