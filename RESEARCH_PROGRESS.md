@@ -10,7 +10,7 @@ AdverPack V2 hướng đến xây dựng benchmark đáng tin cậy cho Maliciou
 
 - Kiểm kê và kiểm tra tính toàn vẹn của 10.500 gói gốc (7.000 benign, 3.500 malicious) và 49.000 artifact biến thể thuộc 14 nhóm.
 - Điều tra các vấn đề về provenance, original–variant lineage, exact duplicate, data leakage, artifact format bias và phạm vi behavioral evidence.
-- Khôi phục 15 manifest lịch sử V1, xác minh SHA-256 và đối chiếu digest của 7.000 artifact core giữa V1 và V2.
+- Khôi phục 15 manifest lịch sử V1, xác minh SHA-256 của manifest và đối chiếu digest đã ghi nhận của 7.000 artifact core giữa V1 và V2. Bằng chứng digest tại thời điểm các detector chạy V1 vẫn thiếu.
 - Xây dựng hai release metadata dẫn xuất `r001` và `r002` để lưu quyết định eligibility, lineage và các kết quả kiểm tra chất lượng dữ liệu có thể tái lập.
 - Phát hiện 168 dòng feature chưa xác minh được lineage và đánh dấu cách ly 504 dòng OOF prediction liên quan trong lớp metadata.
 
@@ -33,3 +33,5 @@ Release `r002` đã vượt qua kiểm tra khóa bản ghi, số đếm, SHA-256
 4. Chốt Dataset Taxonomy và giao thức benchmark trước khi thực hiện đánh giá mới.
 
 Nguồn số liệu của báo cáo là [Data Quality Resolution](DATA_QUALITY_RESOLUTION.md) và [verification của release r002](metadata/adverpack-v2/remediation/r002/verification.json). Kết quả hiện tại phản ánh chất lượng dữ liệu và các quyết định remediation đã được kiểm tra. Tập benchmark chính thức vẫn đang trong giai đoạn hoàn thiện điều kiện đánh giá.
+
+Xem thêm [biên bản rà soát repository](REPO_AUDIT.md) để biết các hiệu chỉnh mã nguồn, tài liệu và giới hạn đã được đối chiếu.

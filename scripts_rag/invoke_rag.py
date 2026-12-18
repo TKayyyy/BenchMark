@@ -1,10 +1,13 @@
 """Emit one RAG local-package result as JSON for the benchmark adapter."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2] / "RAG"
+PROJECT_ROOT = Path(sys.argv[2] if len(sys.argv) > 2 else os.getenv(
+    "ADVPACK_RAG_ROOT", str(Path(__file__).resolve().parents[2] / "RAG")
+)).resolve()
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from detector.engine import DetectionEngine  # noqa: E402

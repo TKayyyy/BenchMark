@@ -1,4 +1,4 @@
-"""Build a benchmark manifest by pairing AdvPack archives with originals."""
+"""Build candidate path pairs for the historical AdvPack V1 layout."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ def archives(root: Path) -> list[Path]:
     paths: list[Path] = []
     for pattern in ARCHIVES:
         paths.extend(root.rglob(pattern))
-    return sorted({path.resolve() for path in paths})
+    return sorted({path.resolve() for path in paths if path.is_file()})
 
 
 def pair_original(archive: Path, original_root: Path) -> Path | None:
@@ -24,11 +24,15 @@ def pair_original(archive: Path, original_root: Path) -> Path | None:
     candidates = []
     for label_root in (original_root / "benign", original_root / "malicious"):
         candidates.extend((label_root / package_name / version).glob("*"))
-    candidates = [path for path in candidates if path.is_file() and path.name.lower().endswith(tuple(ext[1:] for ext in (".tar.gz", ".tgz", ".tar", ".whl", ".zip")))]
+    candidates = [path for path in candidates if path.is_file() and path.name.lower().endswith(tuple(pattern[1:] for pattern in ARCHIVES))]
     if not candidates:
         return None
     exact = [path for path in candidates if path.name == archive.name]
-    return exact[0] if exact else candidates[0]
+    if len(exact) == 1:
+        return exact[0]
+    if not exact and len(candidates) == 1:
+        return candidates[0]
+    return None
 
 
 def main() -> None:
@@ -43,12 +47,16 @@ def main() -> None:
     dataset_root = args.dataset_root.resolve()
     original_root = args.original_root.resolve()
     roots = [dataset_root / "levels", dataset_root / "strategies"]
+    if not original_root.is_dir() or not any(root.is_dir() for root in roots):
+        parser.error("V1 dataset layout or original directory not found")
     candidates = [path for root in roots for path in archives(root)]
     candidates = sorted(set(candidates))
     if args.level != "all":
         candidates = [path for path in candidates if args.level in path.parts]
     if args.strategy != "all":
         candidates = [path for path in candidates if args.strategy in path.parts]
+    if not candidates:
+        parser.error("No candidate archives match the requested V1 layout and filters")
 
     rows = []
     missing = []
@@ -69,6 +77,8 @@ def main() -> None:
             "seed": "",
         })
 
+    if not rows:
+        parser.error("No unambiguous candidate path pairs found")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["package_id", "original_path", "adversarial_path", "level", "strategy", "seed"])

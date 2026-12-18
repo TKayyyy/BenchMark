@@ -1,4 +1,4 @@
-"""Adapters for the four installed detector projects.
+"""Adapters for externally configured detector projects.
 
 The adapters return the same score/detection contract to the benchmark runner.
 Paths and model artifacts are configured through environment variables so the
@@ -9,10 +9,11 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import os
 from pathlib import Path
+import shlex
 import subprocess
-import sys
 import tempfile
 import time
 from typing import Any
@@ -28,9 +29,6 @@ EMPHUNTER_MODEL = os.getenv(
     "ADVPACK_EMPHUNTER_MODEL",
     str(EMPHUNTER_ROOT / "DataShare/local_models/pypi_static_classifier.joblib"),
 )
-KTB_COMMAND = os.getenv("ADVPACK_KTB_COMMAND", "")
-DYSEC_ROOT = Path(os.getenv("ADVPACK_DYSEC_ROOT", "/home/tkayyy/Malware/DySec"))
-DYSEC_PYTHON = os.getenv("ADVPACK_DYSEC_PYTHON", str(DYSEC_ROOT / "venv/bin/python"))
 DYSEC_COMMAND = os.getenv("ADVPACK_DYSEC_COMMAND", "")
 
 
@@ -42,16 +40,38 @@ def _run_command(command: list[str], cwd: Path, timeout: int = 300) -> subproces
     return subprocess.run(command, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
 
 
+def _validated_score(value: Any, maximum: float = 1.0) -> float:
+    if isinstance(value, bool):
+        raise ValueError("Detection score must be numeric")
+    score = float(value)
+    if not math.isfinite(score) or not 0.0 <= score <= maximum:
+        raise ValueError("Detection score outside the expected range")
+    return score / maximum
+
+
+def _validated_detection(value: Any) -> bool:
+    if isinstance(value, (bool, int, float)) and value in (0, 1):
+        return bool(value)
+    if isinstance(value, str):
+        value = value.strip().lower()
+        if value in {"true", "false", "1", "0"}:
+            return value in {"true", "1"}
+    raise ValueError("Unknown binary detection result")
+
+
 def _rag_score(path: str) -> tuple[float, bool]:
     if not RAG_ROOT.is_dir():
         raise FileNotFoundError(f"RAG project not found: {RAG_ROOT}")
     helper = Path(__file__).resolve().parent.parent / "scripts_rag" / "invoke_rag.py"
-    completed = _run_command([RAG_PYTHON, str(helper), str(Path(path).resolve())], RAG_ROOT)
+    completed = _run_command([RAG_PYTHON, str(helper), str(Path(path).resolve()), str(RAG_ROOT.resolve())], RAG_ROOT)
     if completed.returncode != 0:
         raise RuntimeError(completed.stderr.strip() or completed.stdout.strip())
     payload: dict[str, Any] = json.loads(completed.stdout)
-    analysis = payload.get("analysis", {})
-    return float(analysis.get("score", 0)) / 100.0, analysis.get("verdict") in {"MALICIOUS", "SUSPICIOUS"}
+    analysis = payload["analysis"]
+    verdict = analysis["verdict"]
+    if verdict not in {"SAFE", "BENIGN", "MALICIOUS", "SUSPICIOUS"}:
+        raise ValueError("Unknown RAG verdict")
+    return _validated_score(analysis["score"], 100.0), verdict in {"MALICIOUS", "SUSPICIOUS"}
 
 
 def run_rag(case: PackageCase) -> BaselineResult:
@@ -77,11 +97,13 @@ def _emphunter_score(path: str) -> tuple[float, bool]:
             raise RuntimeError(completed.stderr.strip() or completed.stdout.strip())
         with output.open(newline="", encoding="utf-8") as stream:
             rows = list(csv.DictReader(stream))
-        if not rows:
-            raise RuntimeError("EMPHunter returned no prediction rows")
+        if len(rows) != 1:
+            raise RuntimeError("Expected exactly one EMPHunter prediction")
         row = rows[0]
-        score = float(row["malicious_score"])
-        return score, row["prediction"].lower() == "malicious"
+        prediction = row["prediction"].strip().lower()
+        if prediction not in {"benign", "malicious"}:
+            raise ValueError("Unknown EMPHunter prediction")
+        return _validated_score(row["malicious_score"]), prediction == "malicious"
 
 
 def run_emphunter(case: PackageCase) -> BaselineResult:
@@ -100,11 +122,12 @@ def _external_run(name: str, command: str, case: PackageCase) -> BaselineResult:
         return _result(name, started, None, None, "not_configured", f"Set ADVPACK_{name.upper()}_COMMAND")
     try:
         values = {"original": str(Path(case.original_path).resolve()), "adversarial": str(Path(case.adversarial_path).resolve()), "package_id": case.package_id}
-        completed = subprocess.run(command.format(**values), shell=True, text=True, capture_output=True, timeout=1800, check=False)
+        arguments = [argument.format(**values) for argument in shlex.split(command)]
+        completed = subprocess.run(arguments, text=True, capture_output=True, timeout=1800, check=False)
         if completed.returncode != 0:
             return _result(name, started, None, None, "error", completed.stderr.strip() or completed.stdout.strip())
         payload = json.loads(completed.stdout)
-        return BaselineResult(name, float(payload["score_original"]), float(payload["score_adversarial"]), bool(payload["detected_original"]), bool(payload["detected_adversarial"]), (time.perf_counter() - started) * 1000)
+        return BaselineResult(name, _validated_score(payload["score_original"]), _validated_score(payload["score_adversarial"]), _validated_detection(payload["detected_original"]), _validated_detection(payload["detected_adversarial"]), (time.perf_counter() - started) * 1000)
     except Exception as exc:
         return _result(name, started, None, None, "error", f"{type(exc).__name__}: {exc}")
 
@@ -122,7 +145,7 @@ def run_killing_two_birds(case: PackageCase) -> BaselineResult:
             if completed.returncode != 0:
                 raise RuntimeError(completed.stderr.strip() or completed.stdout.strip())
             score_text, prediction_text = completed.stdout.strip().splitlines()[-1].split("\t")
-            return float(score_text), bool(int(prediction_text))
+            return _validated_score(score_text), _validated_detection(prediction_text)
 
         original, detected_original = score(case.original_path)
         adversarial, detected_adversarial = score(case.adversarial_path)
@@ -132,26 +155,4 @@ def run_killing_two_birds(case: PackageCase) -> BaselineResult:
 
 
 def run_dysec(case: PackageCase) -> BaselineResult:
-    if DYSEC_COMMAND:
-        return _external_run("dysec", DYSEC_COMMAND, case)
-    started = time.perf_counter()
-    helper = Path(__file__).resolve().parent.parent / "scripts_dysec" / "invoke_dysec.py"
-
-    def trace(path: str) -> dict[str, Any]:
-        completed = _run_command(
-            [DYSEC_PYTHON, str(helper), str(Path(path).resolve()), "--repo", str(DYSEC_ROOT), "--package-id", case.package_id],
-            DYSEC_ROOT,
-            timeout=1800,
-        )
-        if completed.returncode != 0:
-            raise RuntimeError(completed.stderr.strip() or completed.stdout.strip())
-        return json.loads(completed.stdout.strip().splitlines()[-1])
-
-    try:
-        original = trace(case.original_path)
-        adversarial = trace(case.adversarial_path)
-        if original.get("model_status") != "ok" or adversarial.get("model_status") != "ok":
-            raise RuntimeError("DySec traces collected, but no deployable inference model is configured")
-        return BaselineResult("dysec", float(original["score"]), float(adversarial["score"]), bool(original["detected"]), bool(adversarial["detected"]), (time.perf_counter() - started) * 1000)
-    except Exception as exc:
-        return _result("dysec", started, None, None, "error", f"{type(exc).__name__}: {exc}")
+    return _external_run("dysec", DYSEC_COMMAND, case)

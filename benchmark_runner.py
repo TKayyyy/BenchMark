@@ -1,4 +1,4 @@
-"""Concurrent AdvPack benchmark runner with crash-resilient CSV output."""
+"""Legacy paired benchmark runner with incremental CSV output."""
 
 import argparse
 import csv
@@ -9,7 +9,6 @@ import time
 
 from baselines.common import BaselineResult, PackageCase
 from baselines.model_adapters import run_dysec, run_emphunter, run_killing_two_birds, run_rag
-from scripts_dynamic.sandbox import SandboxConfig
 
 BASELINES = {
     "rag": run_rag,
@@ -47,7 +46,7 @@ def write_result(stream: csv.DictWriter, lock: threading.Lock, case: PackageCase
         stream.writerow(row)
 
 
-def execute(case: PackageCase, baseline_name: str, dry_run: bool, sandbox: SandboxConfig) -> BaselineResult:
+def execute(case: PackageCase, baseline_name: str, dry_run: bool) -> BaselineResult:
     started = time.perf_counter()
     if dry_run:
         return BaselineResult(baseline_name, None, None, None, None, (time.perf_counter() - started) * 1000, "dry_run", "")
@@ -55,15 +54,23 @@ def execute(case: PackageCase, baseline_name: str, dry_run: bool, sandbox: Sandb
     return runner(case)
 
 
-def _completed_jobs(output: Path) -> set[tuple[str, str]]:
+def _job_key(row: dict, baseline: str) -> tuple[str, ...]:
+    return (baseline, *(str(row[field]) if row.get(field) is not None else "" for field in (
+        "package_id", "original_path", "adversarial_path", "level", "strategy", "seed",
+    )))
+
+
+def _completed_jobs(output: Path) -> set[tuple[str, ...]]:
     if not output.exists() or output.stat().st_size == 0:
         return set()
     with output.open(newline="", encoding="utf-8") as stream:
-        return {(row["package_id"], row["baseline"]) for row in csv.DictReader(stream) if row.get("status") == "ok"}
+        return {_job_key(row, row["baseline"]) for row in csv.DictReader(stream) if row.get("status") == "ok"}
 
 
-def run(manifest: Path, output: Path, workers: int, selected: list[str], dry_run: bool, sandbox: SandboxConfig, skip_existing: bool = False, only_ok: bool = False) -> None:
+def run(manifest: Path, output: Path, workers: int, selected: list[str], dry_run: bool, skip_existing: bool = False, only_ok: bool = False) -> None:
     cases = read_manifest(manifest)
+    if not cases:
+        raise ValueError("Manifest contains no benchmark cases")
     output.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
     completed_jobs = _completed_jobs(output) if skip_existing else set()
@@ -75,9 +82,9 @@ def run(manifest: Path, output: Path, workers: int, selected: list[str], dry_run
         if not has_header:
             writer.writeheader()
             stream.flush()
-        jobs = [(case, baseline) for case in cases for baseline in selected if (case.package_id, baseline) not in completed_jobs]
+        jobs = [(case, baseline) for case in cases for baseline in selected if _job_key(case.__dict__, baseline) not in completed_jobs]
         with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="advpack") as pool:
-            futures = {pool.submit(execute, case, baseline, dry_run, sandbox): (case, baseline) for case, baseline in jobs}
+            futures = {pool.submit(execute, case, baseline, dry_run): (case, baseline) for case, baseline in jobs}
             for future in as_completed(futures):
                 case, baseline = futures[future]
                 try:
@@ -98,8 +105,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dry-run", action="store_true", help="Validate dispatch and CSV output without running analyzers")
     parser.add_argument("--skip-existing", action="store_true", help="Resume an output file without repeating completed ok jobs")
     parser.add_argument("--only-ok", action="store_true", help="Write only successful model results to the output CSV")
-    parser.add_argument("--sandbox-image", default="advpack-sandbox:latest")
-    parser.add_argument("--sandbox-timeout", type=int, default=60)
     return parser.parse_args()
 
 
@@ -107,4 +112,4 @@ if __name__ == "__main__":
     args = parse_args()
     if args.workers < 1:
         raise SystemExit("--workers must be >= 1")
-    run(args.manifest, args.output, args.workers, args.baselines, args.dry_run, SandboxConfig(args.sandbox_image, args.sandbox_timeout), args.skip_existing, args.only_ok)
+    run(args.manifest, args.output, args.workers, args.baselines, args.dry_run, args.skip_existing, args.only_ok)

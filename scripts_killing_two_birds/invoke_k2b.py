@@ -6,7 +6,6 @@ import argparse
 import csv
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -35,8 +34,8 @@ def main() -> None:
         subprocess.run(infer, cwd=args.repo, check=True, capture_output=True, text=True)
         with predictions_path.open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle))
-        if not rows:
-            raise RuntimeError("Killing Two Birds produced no prediction")
+        if len(rows) != 1:
+            raise RuntimeError("Expected exactly one Killing Two Birds prediction")
         row = rows[0]
         score = float(row["prob_malicious"])
         print(f"{score}\t{int(row['pred'])}")
